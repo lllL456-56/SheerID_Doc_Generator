@@ -18,7 +18,7 @@ import TeacherIdBackTemplate from './components/TeacherIdBackTemplate';
 import TeachingCertificateTemplate from './components/TeachingCertificateTemplate';
 import EmploymentLetterTemplate from './components/EmploymentLetterTemplate';
 import SalaryStatementTemplate from './components/SalaryStatementTemplate';
-
+import StudentInfoPage from './StudentInfoPage';
 const App = () => {
   const [formData, setFormData] = useState(() => generateRandomData());
 
@@ -172,7 +172,7 @@ const App = () => {
       const zip = new JSZip();
       
       const capture = async (ref, name) => {
-        if (!ref.current) return;
+        if (!ref.current) ;
         const canvas = await html2canvas(ref.current, {
           backgroundColor: '#ffffff',
           scale: 2,
@@ -311,7 +311,7 @@ const App = () => {
   const handlePanEnd = () => {
     setIsPanning(false);
   };
-
+  const [showStudentInfo, setShowStudentInfo] = useState(false);
   return (
     <div className="flex flex-col h-screen overflow-hidden bg-background text-foreground">
       {/* Top Toolbar */}
@@ -332,6 +332,14 @@ const App = () => {
               Teacher
             </button>
           </div>
+          
+<button
+  className="px-3 py-1 text-xs font-medium rounded-lg bg-primary text-white"
+  onClick={() => setShowStudentInfo(!showStudentInfo)}
+>
+  学生基本信息
+</button>
+
         </div>
 
         <Divider orientation="vertical" className="h-8" />
